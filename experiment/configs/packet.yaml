@@ -1,0 +1,18 @@
+{
+  "node_id_bits": 16,
+  "sequence_bits": 16,
+  "timestamp_delta_bits": 16,
+  "semantic_rate_field_bits": 8,
+  "thermal_quality_bits": 8,
+  "payload_length_bits": 16,
+  "integrity_bits": 16,
+  "n_fft": 64,
+  "cyclic_prefix_samples": 16,
+  "sample_rate_hz": 5000000.0,
+  "preamble_samples": 192,
+  "guard_samples": 32,
+  "communication_subcarriers": 48,
+  "modulation": "QPSK",
+  "coded_block_bits": 384,
+  "phy_overhead_equivalent_bits": 320
+}

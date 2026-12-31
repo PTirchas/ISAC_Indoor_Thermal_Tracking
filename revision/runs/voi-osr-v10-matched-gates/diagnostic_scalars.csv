@@ -1,0 +1,13 @@
+metric,scope,n_frames,value,notes
+const_center_out_fov_rmse_m,S2-S4_out_fov,7659,2.381755041759785,"Always predicting SENSOR_XY=(0, 2.5) m on out-of-FOV frames"
+mean_speed_mps,day1,30238,0.35935212699806296,median=0.4234 m/s
+mean_speed_mps,day2-S1,4996,0.42737210310803175,median=0.5778 m/s
+mean_speed_mps,day2-S2,6650,0.49413924919332824,median=0.5597 m/s
+mean_speed_mps,day2-S3,4000,0.5828596152788789,median=0.6518 m/s
+mean_speed_mps,day2-S4,3457,0.7949793671386539,median=0.9006 m/s
+pack_cov1_clip_frac,S2-S4_NoGate,14116,0.09443185038254463,"std bounds [0.05, 2.5] m"
+pack_cov1_clip_frac,S2-S4_OG-KF,14116,0.09443185038254463,"std bounds [0.05, 2.5] m"
+pack_cov1_clip_frac,S2-S4_HardGate,14116,0.09443185038254463,"std bounds [0.05, 2.5] m"
+pack_cov1_clip_frac,S2-S4_NoiseScale-Inv,14116,0.48271465004250497,"std bounds [0.05, 2.5] m"
+pack_cov1_clip_frac,S2-S4_SCTracker-Mult,14116,0.4745678662510626,"std bounds [0.05, 2.5] m"
+pack_cov1_clip_frac,S2-S4_InnovGate,14116,0.09443185038254463,"std bounds [0.05, 2.5] m"

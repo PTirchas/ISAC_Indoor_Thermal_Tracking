@@ -1,0 +1,17 @@
+# Python / virtualenvs
+.venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+
+# Re-run outputs & large regenerated binaries (keep packaged reference artifacts in revision/runs/)
+runs-repro/
+revision/runs/thermal-faulkner-cnn-v1/
+*.pt
+*.npz
+!revision/runs/voi-osr-v5/results/primary_trajectories.npz
+
+# OS / editors
+.DS_Store
+Thumbs.db

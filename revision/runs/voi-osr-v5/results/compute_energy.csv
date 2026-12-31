@@ -1,0 +1,10 @@
+variant,state_bytes,host_median_ms,host_p95_ms,s2_rmse_m,s2_airtime_us,s2_tx_rate,notes,compute_energy_uj,rf_saved_uj,net_node_saved_uj
+HOCNet-FP32,616024,0.828228,0.85235205,1.9470629428696187,3.295745000751767,0.10705157119230191,FP32 baseline evaluated on day2-S2 N0-N3,,,
+HOCNet-INT8,168664,0.9994779999999999,1.0568748000000001,1.9568951686783134,3.34000902119982,0.10900616448654338,Dynamic INT8 quantized LSTM+Linear evaluated on day2-S2 N0-N3,,,
+"OFDM-20MSps(Pmcu=15.0mW,t=2.0ms,Ptx=300.0mW)",,,,,,,20 MS/s 802.11 OFDM PHY: high spectral rate means RF airtime savings (<60 us) rarely offset MCU inference energy,30.0,15.971391328988384,-14.028608671011616
+"OFDM-20MSps(Pmcu=15.0mW,t=5.0ms,Ptx=300.0mW)",,,,,,,20 MS/s 802.11 OFDM PHY: high spectral rate means RF airtime savings (<60 us) rarely offset MCU inference energy,75.0,15.971391328988384,-59.02860867101162
+"OFDM-20MSps(Pmcu=40.0mW,t=1.5ms,Ptx=450.0mW)",,,,,,,20 MS/s 802.11 OFDM PHY: high spectral rate means RF airtime savings (<60 us) rarely offset MCU inference energy,60.0,23.957086993482577,-36.04291300651742
+"OFDM-20MSps(Pmcu=15.0mW,t=15.0ms,Ptx=300.0mW)",,,,,,,20 MS/s 802.11 OFDM PHY: high spectral rate means RF airtime savings (<60 us) rarely offset MCU inference energy,225.0,15.971391328988384,-209.02860867101163
+"IEEE-802.15.4-250kbps(Ptx=50mW,Pmcu=15mW,t=2ms)",,,,,,,Low-rate IoT PHY comparison (76 B FULL64 vs tx_rate*18 B VoI-OSR): shows positive net node energy break-even,30.0,117.78934542363277,87.78934542363277
+"IEEE-802.15.4-250kbps(Ptx=100mW,Pmcu=15mW,t=2ms)",,,,,,,Low-rate IoT PHY comparison (76 B FULL64 vs tx_rate*18 B VoI-OSR): shows positive net node energy break-even,30.0,235.57869084726553,205.57869084726553
+"BLE-1M-1Mbps(Ptx=30mW,Pmcu=15mW,t=2ms)",,,,,,,Low-rate IoT PHY comparison (76 B FULL64 vs tx_rate*18 B VoI-OSR): shows positive net node energy break-even,30.0,17.668401813544914,-12.331598186455086

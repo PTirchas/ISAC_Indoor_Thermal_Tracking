@@ -1,0 +1,131 @@
+{
+  "release_id": "synthetic-human-presence-v2.0",
+  "endpoint": {
+    "name": "human_presence",
+    "negative_label": "absence",
+    "positive_label": "presence",
+    "primary_metric": "room_macro_balanced_accuracy",
+    "decision_costs": "equal_class",
+    "allow_forced_guess": false
+  },
+  "cohorts": {
+    "fit": {
+      "families": {"A": 8, "B": 8},
+      "sessions_per_room": 32,
+      "master_seed": 681203
+    },
+    "selection": {
+      "families": {"C": 8},
+      "calibration_room_indices": [0, 1, 2, 3],
+      "gate_room_indices": [4, 5, 6, 7],
+      "sessions_per_room": 32,
+      "master_seed": 681211
+    },
+    "evaluation": {
+      "families": {"D": 24},
+      "sessions_per_room": 32,
+      "master_seed": 681257,
+      "generate_once": true,
+      "overwrite": false
+    }
+  },
+  "session": {
+    "windows": 16,
+    "window_interval_s": 0.75,
+    "causal_history_windows": 4,
+    "transition_window": 8,
+    "types": [
+      "steady_absence",
+      "steady_presence",
+      "entry",
+      "exit"
+    ],
+    "conditions": [
+      "nominal",
+      "warm_object",
+      "radiator",
+      "sun_patch",
+      "ambient_drift",
+      "dead_pixels",
+      "occlusion",
+      "combined"
+    ]
+  },
+  "reports": [
+    {
+      "id": "S1",
+      "description": "one-byte quantized local machine-learning presence score",
+      "payload_values": 1
+    },
+    {
+      "id": "K8",
+      "description": "eight-byte quantized causal thermal feature report",
+      "payload_values": 8
+    },
+    {
+      "id": "TFULL",
+      "description": "64-byte quantized current thermal frame plus 8-byte valid-pixel mask",
+      "payload_values": 72,
+      "thermal_pixel_bytes": 64,
+      "valid_pixel_mask_bits": 64,
+      "valid_pixel_mask_bytes": 8
+    }
+  ],
+  "models": {
+    "thermal_extra_trees": {
+      "trees": 480,
+      "minimum_leaf": 4,
+      "max_features": "sqrt",
+      "class_weight": "balanced"
+    },
+    "compact_extra_trees": {
+      "trees": 360,
+      "minimum_leaf": 5,
+      "max_features": "sqrt",
+      "class_weight": "balanced"
+    },
+    "csi_extra_trees": {
+      "trees": 480,
+      "minimum_leaf": 6,
+      "max_features": "sqrt",
+      "class_weight": "balanced"
+    },
+    "fusion_extra_trees": {
+      "trees": 420,
+      "minimum_leaf": 6,
+      "max_features": "sqrt",
+      "class_weight": "balanced"
+    },
+    "group_folds": 8,
+    "probability_clip": 0.0001
+  },
+  "receiver": {
+    "maximum_attempts": 2,
+    "retry_only_after_failure": true,
+    "minimum_selection_coverage": 0.95
+  },
+  "adequacy_gates": {
+    "thermal_balanced_accuracy_point": 0.8,
+    "thermal_sensitivity_point": 0.75,
+    "thermal_specificity_point": 0.75,
+    "csi_balanced_accuracy_point": 0.65,
+    "csi_auroc_point": 0.68,
+    "fusion_balanced_accuracy_point": 0.8,
+    "fusion_degraded_improvement_point": 0.03,
+    "resolved_coverage_point": 0.95,
+    "absence_coverage_point": 0.95,
+    "presence_coverage_point": 0.95,
+    "per_profile_balanced_accuracy_point": 0.7,
+    "per_condition_balanced_accuracy_point": 0.7,
+    "ece_maximum": 0.15
+  },
+  "bootstrap": {
+    "replicates": 5000,
+    "seed": 681299,
+    "unit_level_1": "room_configuration",
+    "unit_level_2": "session_cluster",
+    "retain_all_windows_profiles_reports_and_attempts": true,
+    "interval": "percentile_95"
+  },
+  "synthetic_only": true
+}

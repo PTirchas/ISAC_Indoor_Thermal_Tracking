@@ -1,0 +1,42 @@
+{
+  "schema": 1,
+  "fit_seed": 51208321,
+  "development_seed": 51208327,
+  "robustness_seed": 61127453,
+  "model_seeds": [51821, 51827, 51839],
+  "bootstrap_seed": 7218941,
+  "bootstrap_replicates": 5000,
+  "fit_rooms_per_family": 8,
+  "binary_s1_group_folds": 8,
+  "rooms_per_c_role": 4,
+  "rooms_per_robustness_family": 4,
+  "sessions_per_room": 32,
+  "windows_per_session": 16,
+  "interval_s": 0.75,
+  "epochs_encoder": 18,
+  "epochs_receiver": 24,
+  "batch_size": 384,
+  "hidden": 64,
+  "learning_rate": 0.002,
+  "weight_decay": 0.0001,
+  "outside_csi_training_drop": 0.08,
+  "csi_jitter_std": 0.15,
+  "thermal_aux_weight": 0.35,
+  "coverage_target": 0.95,
+  "per_class_coverage_floor": 0.9,
+  "sensor": {
+    "fov_degrees": [112, 102],
+    "common_scale_range": [0.92, 1.08],
+    "axis_scale_range": [0.96, 1.04],
+    "mount_jitter_fraction_sd": 0.014,
+    "height_jitter_m_sd": 0.025,
+    "pointing_jitter_degrees": 4.0,
+    "fov_jitter_degrees": 5.0
+  },
+  "profiles": [
+    {"id": "N0", "snr_db": 23, "jitter_db": 1, "erasure": 0.005},
+    {"id": "N1", "snr_db": 15, "jitter_db": 1.8, "erasure": 0.035},
+    {"id": "N2", "snr_db": 9.5, "jitter_db": 2.2, "erasure": 0.10},
+    {"id": "N3", "snr_db": 13, "jitter_db": 4, "erasure": 0.07}
+  ]
+}

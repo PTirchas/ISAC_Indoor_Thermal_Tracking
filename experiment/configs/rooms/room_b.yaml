@@ -1,0 +1,15 @@
+{
+  "id": "B",
+  "name": "meeting_room",
+  "dimensions_m": [5.0, 7.0, 3.0],
+  "tx_position_m": [0.4, 3.5, 1.2],
+  "rx_position_m": [4.6, 3.5, 1.2],
+  "thermal_position_m": [2.5, 0.16, 2.35],
+  "thermal_azimuth_deg": 90.0,
+  "thermal_elevation_deg": -15.0,
+  "thermal_fov_deg": [100.0, 62.0],
+  "layout": "central_table",
+  "occlusion_probability": 0.12,
+  "clutter_count": 6
+}
+
