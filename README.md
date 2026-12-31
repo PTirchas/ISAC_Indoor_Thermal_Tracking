@@ -5,7 +5,7 @@ Experimental codebase, public thermopile datasets, result tables, unit tests, an
 > **Observability-Gated Filtering and Task-Oriented Spatial Reporting for Indoor Thermal Tracking**  
 > Panagiotis Tirchas and George T. Karetsos (University of Thessaly)
 
-This repository contains **only** the experimental code, data, unit tests, and pure matplotlib figure scripts (no LaTeX or PDF manuscript sources).
+This repository contains the experimental code, data, unit tests, and pure matplotlib figure scripts.
 
 ## Repository Layout
 
